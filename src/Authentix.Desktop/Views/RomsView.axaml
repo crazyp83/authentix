@@ -1,0 +1,108 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Authentix.Desktop.ViewModels"
+             xmlns:v="using:Authentix.Desktop.Views"
+             x:Class="Authentix.Desktop.Views.RomsView"
+             x:DataType="vm:RomsViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="12" Margin="0,0,24,24">
+      <Border x:Name="DropZone" Classes="dropzone" DragDrop.AllowDrop="True">
+        <StackPanel Spacing="12" HorizontalAlignment="Center">
+          <TextBlock Classes="heading" Text="{Binding ImportTitle}" HorizontalAlignment="Center" />
+          <TextBlock Classes="muted" HorizontalAlignment="Center"
+                     Text="Files are checked and placed automatically. Only import ROMs you have the right to use." />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" IsEnabled="{Binding Activity.IsIdle}">
+            <Button Content="Choose files" Command="{Binding ImportFilesCommand}" />
+            <Button Content="Choose folder" Command="{Binding ImportFolderCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" IsVisible="{Binding HasImportResults}">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="heading" Text="Last import" />
+          <ScrollViewer MaxHeight="200">
+            <ItemsControl ItemsSource="{Binding ImportResults}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate DataType="vm:RomImportRow">
+                  <Grid ColumnDefinitions="130,*,*" ColumnSpacing="12" Margin="0,3">
+                    <v:BadgeView DataContext="{Binding Outcome}" />
+                    <TextBlock Grid.Column="1" Text="{Binding File}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                               ToolTip.Tip="{Binding File}" />
+                    <TextBlock Grid.Column="2" Classes="muted" Text="{Binding Detail}" VerticalAlignment="Center" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </StackPanel>
+      </Border>
+
+      <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+        <Border Classes="card">
+          <DockPanel LastChildFill="False">
+            <StackPanel DockPanel.Dock="Top" Spacing="8" DataContext="{Binding Official}">
+              <TextBlock Classes="heading" Text="Official 86Box ROM set" />
+              <v:BadgeView DataContext="{Binding Status}" />
+              <TextBlock Classes="muted" Text="{Binding Summary}" />
+            </StackPanel>
+            <Button DockPanel.Dock="Bottom" Margin="0,12,0,0" Content="Sync official 86Box ROMs" Classes="accent"
+                    Command="{Binding SyncOfficialCommand}" IsEnabled="{Binding Activity.IsIdle}" />
+          </DockPanel>
+        </Border>
+        <Border Grid.Column="1" Classes="card">
+          <DockPanel LastChildFill="False">
+            <StackPanel DockPanel.Dock="Top" Spacing="8" DataContext="{Binding Xtide}">
+              <TextBlock Classes="heading" Text="XTIDE Universal BIOS (GPLv2)" />
+              <v:BadgeView DataContext="{Binding Status}" />
+              <TextBlock Classes="muted" Text="{Binding Summary}" />
+            </StackPanel>
+            <WrapPanel DockPanel.Dock="Bottom" Margin="0,12,0,0" ItemSpacing="8" LineSpacing="8" IsEnabled="{Binding Activity.IsIdle}">
+              <Button Content="Check for update" Command="{Binding CheckXtideCommand}" />
+              <Button Content="Download for setup" Command="{Binding DownloadXtideCommand}"
+                      ToolTip.Tip="Saves the newest images with XTIDECFG.COM. They must be configured before use." />
+            </WrapPanel>
+          </DockPanel>
+        </Border>
+      </Grid>
+
+      <TextBlock Classes="heading" Text="ROM profiles" Margin="0,8,0,0" />
+      <ItemsControl ItemsSource="{Binding Profiles}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Spacing="8" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate DataType="vm:RomProfileItem">
+            <Expander HorizontalAlignment="Stretch">
+              <Expander.Header>
+                <Grid ColumnDefinitions="100,*" ColumnSpacing="12" Margin="0,10">
+                  <v:BadgeView DataContext="{Binding Status}" VerticalAlignment="Center" />
+                  <StackPanel Grid.Column="1" Spacing="2">
+                    <TextBlock Text="{Binding Name}" />
+                    <TextBlock Classes="muted" Text="{Binding Summary}" />
+                  </StackPanel>
+                </Grid>
+              </Expander.Header>
+              <StackPanel Spacing="8">
+                <TextBlock Classes="muted" Text="{Binding Description}" />
+                <ItemsControl ItemsSource="{Binding Files}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="vm:RomFileItem">
+                      <Grid ColumnDefinitions="100,*,*" ColumnSpacing="12" Margin="0,3">
+                        <v:BadgeView DataContext="{Binding Status}" />
+                        <TextBlock Grid.Column="1" Text="{Binding Path}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="2" Classes="muted" Text="{Binding Detail}" VerticalAlignment="Center" />
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Expander>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

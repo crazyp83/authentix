@@ -178,6 +178,10 @@ file type. It prefers an installed one, in this order:
 - MS-DOS: DOSBox Staging, DOSBox-X, Geardox, 86Box
 - Windows 98: 86Box, DOSBox-X
 
+DOSBox Staging 0.83.1 quits with exit code 0 and no window when the program's own file name breaks DOS 8.3 rules
+(spaces, more than 8 characters, accents). Authentix rejects such names with a clear message instead. Folder names
+and disk images are not affected.
+
 86Box needs a machine configuration, so it is never chosen for a bare `.exe`.
 
 ### LaunchBox
@@ -197,6 +201,8 @@ runs in locked mode.
 
 ## 7. Known gaps after Phase 1
 
+- **No drag-and-drop on Linux.** Avalonia 11.3 cannot receive file drops on X11 (verified: the assembly has no
+  XDND support); Avalonia 12 can. Linux users get the file and folder pickers.
 - No creation of 86Box machines or Windows 98 disk images; the user supplies them.
 - No x64 fallback for DOSBox Staging on Windows ARM64.
 - No installers, code signing or self-update.

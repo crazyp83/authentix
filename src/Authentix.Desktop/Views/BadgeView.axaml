@@ -1,0 +1,10 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Authentix.Desktop.ViewModels"
+             x:Class="Authentix.Desktop.Views.BadgeView"
+             x:DataType="vm:Badge">
+  <Border Classes="badge" Classes.good="{Binding IsGood}" Classes.warn="{Binding IsWarn}" Classes.bad="{Binding IsBad}"
+          ToolTip.Tip="{Binding Detail}">
+    <TextBlock Text="{Binding Text}" />
+  </Border>
+</UserControl>

@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Authentix.Desktop.ViewModels"
+             xmlns:v="using:Authentix.Desktop.Views"
+             x:Class="Authentix.Desktop.Views.BackendsView"
+             x:DataType="vm:BackendsViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="12" Margin="0,0,24,24">
+      <TextBlock Classes="muted">
+        <Run Text="This computer:" />
+        <Run Text="{Binding HostSummary, Mode=OneWay}" Foreground="{DynamicResource TextBrush}" />
+      </TextBlock>
+      <TextBlock Classes="muted" Margin="0,-8,0,0"
+                 Text="Emulators are downloaded from each project's official GitHub releases." />
+      <ItemsControl ItemsSource="{Binding Items}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Spacing="8" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate DataType="vm:BackendItem">
+            <Border Classes="card">
+              <Grid ColumnDefinitions="*,150,Auto" ColumnSpacing="16">
+                <StackPanel Spacing="4">
+                  <TextBlock Classes="heading" Text="{Binding Backend.Name}" />
+                  <TextBlock Classes="muted" Text="{Binding Platforms}" />
+                  <TextBlock Classes="muted" Text="{Binding Backend.Note}"
+                             IsVisible="{Binding Backend.Note, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                </StackPanel>
+                <v:BadgeView Grid.Column="1" DataContext="{Binding Status}" VerticalAlignment="Center" />
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                  <Button Content="Website" Command="{Binding Owner.OpenHomepageCommand}" CommandParameter="{Binding}" />
+                  <Panel Width="88">
+                    <Button Content="{Binding InstallLabel}" Classes.accent="{Binding !IsInstalled}" IsVisible="{Binding CanInstall}"
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                            Command="{Binding Owner.InstallCommand}" CommandParameter="{Binding}"
+                            IsEnabled="{Binding Owner.Activity.IsIdle}" />
+                  </Panel>
+                </StackPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
