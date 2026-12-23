@@ -1,0 +1,195 @@
+{
+  "url": "https://api.github.com/repos/drhelius/Geardox/releases/491726739",
+  "html_url": "https://github.com/drhelius/Geardox/releases/tag/1.0.0",
+  "id": 491726739,
+  "tag_name": "1.0.0",
+  "name": "Geardox 1.0.0",
+  "draft": false,
+  "prerelease": false,
+  "created_at": "2026-12-21T17:40:45Z",
+  "published_at": "2026-12-21T19:39:50Z",
+  "tarball_url": "https://api.github.com/repos/drhelius/Geardox/tarball/1.0.0",
+  "zipball_url": "https://api.github.com/repos/drhelius/Geardox/zipball/1.0.0",
+  "assets": [
+    {
+      "id": 917516730,
+      "name": "Geardox-1.0.0-desktop-bsd-x64.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 7168469,
+      "digest": "sha256:c0444bc4db10c5df867e89d70ae112b0dcaf231b480fbfc826db40818784f4f4",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-desktop-bsd-x64.zip"
+    },
+    {
+      "id": 917516727,
+      "name": "Geardox-1.0.0-desktop-macos-arm64.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 8530285,
+      "digest": "sha256:ada097b7c30209c936dc9f80c433408adc190f72f1192e1c2fd90c0ca74a8a44",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-desktop-macos-arm64.zip"
+    },
+    {
+      "id": 917516728,
+      "name": "Geardox-1.0.0-desktop-macos-intel.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 9102700,
+      "digest": "sha256:e5b3d4e681476492144d57a6abf37dd6e10ec452fda635e4cad6db5ea8ca8e4a",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-desktop-macos-intel.zip"
+    },
+    {
+      "id": 917516725,
+      "name": "Geardox-1.0.0-desktop-ubuntu24.04-arm64.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 6916319,
+      "digest": "sha256:a66509e7b7c8864b86f01bef8ab3d86fc0faf20efca188c7986cae221b6acb0c",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-desktop-ubuntu24.04-arm64.zip"
+    },
+    {
+      "id": 917516726,
+      "name": "Geardox-1.0.0-desktop-ubuntu24.04-x64.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 7241603,
+      "digest": "sha256:766a28795472f1fe7f1ae5821d7290c7fa25d4730f58a84ee5a4ca3f5544927e",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-desktop-ubuntu24.04-x64.zip"
+    },
+    {
+      "id": 917516798,
+      "name": "Geardox-1.0.0-desktop-ubuntu26.04-arm64.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 7086966,
+      "digest": "sha256:fd5d7bc4e41bcb5adeed387772202bc1ed9b0ba75ef5532a739b6ad07e8c22a1",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-desktop-ubuntu26.04-arm64.zip"
+    },
+    {
+      "id": 917516805,
+      "name": "Geardox-1.0.0-desktop-ubuntu26.04-x64.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 7466583,
+      "digest": "sha256:0df6b5b988cda35d81e54c798eb0601f213605b3dc541e40c75f5a23a24d6402",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-desktop-ubuntu26.04-x64.zip"
+    },
+    {
+      "id": 917516801,
+      "name": "Geardox-1.0.0-desktop-windows-arm64.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 7082869,
+      "digest": "sha256:ab0d35c2daeb0db7d969e5bb3213330d9eec4ee5c4ed1ad628f70cbd39bf61cd",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-desktop-windows-arm64.zip"
+    },
+    {
+      "id": 917516808,
+      "name": "Geardox-1.0.0-desktop-windows-x64.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 7434134,
+      "digest": "sha256:ce371acb760a6ae9bd372e965bb6250e3069c88991a046f59c9c65de4ab179c3",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-desktop-windows-x64.zip"
+    },
+    {
+      "id": 917516871,
+      "name": "Geardox-1.0.0-libretro-linux-arm64.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 2977011,
+      "digest": "sha256:1d8f659c5017d0f20dc3f0874b625068f304c2cfe7d3a87eec9f08b303ca01d5",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-libretro-linux-arm64.zip"
+    },
+    {
+      "id": 917516893,
+      "name": "Geardox-1.0.0-libretro-linux-armhf.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 2881023,
+      "digest": "sha256:c11b6e4388069e295ba533dde0b9e231aad9d4f29ea02fa2e620ccc20535e30a",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-libretro-linux-armhf.zip"
+    },
+    {
+      "id": 917516912,
+      "name": "Geardox-1.0.0-libretro-linux-x64.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 3203130,
+      "digest": "sha256:05c8b96e7dc1ea24da14ee1eea591523d018f76d14f87fb2e8ede9b08326f30b",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-libretro-linux-x64.zip"
+    },
+    {
+      "id": 917516923,
+      "name": "Geardox-1.0.0-libretro-macos-universal.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 6092200,
+      "digest": "sha256:e65b71ff8431d530b3b2243f116791675bec33e245d8c8b3a2af9d105c709e29",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-libretro-macos-universal.zip"
+    },
+    {
+      "id": 917516956,
+      "name": "Geardox-1.0.0-libretro-windows-x64.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 3300464,
+      "digest": "sha256:0dac06ce9831426e530ae0ac5521846e06869b19ff922948af10ca6f77b9376c",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-libretro-windows-x64.zip"
+    },
+    {
+      "id": 917516965,
+      "name": "Geardox-1.0.0-mcpb-linux-arm64.mcpb",
+      "content_type": "application/octet-stream",
+      "state": "uploaded",
+      "size": 6934516,
+      "digest": "sha256:fd95a77edb46967b878a702066aa15f69958643f6afae5bb74b584f82dc3a029",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-mcpb-linux-arm64.mcpb"
+    },
+    {
+      "id": 917516984,
+      "name": "Geardox-1.0.0-mcpb-linux-x64.mcpb",
+      "content_type": "application/octet-stream",
+      "state": "uploaded",
+      "size": 7259800,
+      "digest": "sha256:1afea50cbc2869cc3f664c8396e0c9285db3e48e13e2cbc6b650fcf6e2436f4c",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-mcpb-linux-x64.mcpb"
+    },
+    {
+      "id": 917517014,
+      "name": "Geardox-1.0.0-mcpb-macos-arm64.mcpb",
+      "content_type": "application/octet-stream",
+      "state": "uploaded",
+      "size": 7057016,
+      "digest": "sha256:8b2f78ecf26d26505cef1062fcdeb3747e7ef0636cff5f0b5729ffe153573e49",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-mcpb-macos-arm64.mcpb"
+    },
+    {
+      "id": 917517041,
+      "name": "Geardox-1.0.0-mcpb-macos-x64.mcpb",
+      "content_type": "application/octet-stream",
+      "state": "uploaded",
+      "size": 7632286,
+      "digest": "sha256:6d98acbab7765a44af4fad365585176ac2500d0ee02a7b1b7b80a4400ff27f7d",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-mcpb-macos-x64.mcpb"
+    },
+    {
+      "id": 917517058,
+      "name": "Geardox-1.0.0-mcpb-windows-arm64.mcpb",
+      "content_type": "application/octet-stream",
+      "state": "uploaded",
+      "size": 7101070,
+      "digest": "sha256:8f5975e80010acc31c53c767ddf5cc91b2af80c53fbb4f9ba73442a6f58ddb63",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-mcpb-windows-arm64.mcpb"
+    },
+    {
+      "id": 917517072,
+      "name": "Geardox-1.0.0-mcpb-windows-x64.mcpb",
+      "content_type": "application/octet-stream",
+      "state": "uploaded",
+      "size": 7452335,
+      "digest": "sha256:2969d2bb433ca40ebe490b7e23e20401f615241100b431bf8b16d7d43c08a6b3",
+      "browser_download_url": "https://github.com/drhelius/Geardox/releases/download/1.0.0/Geardox-1.0.0-mcpb-windows-x64.mcpb"
+    }
+  ]
+}

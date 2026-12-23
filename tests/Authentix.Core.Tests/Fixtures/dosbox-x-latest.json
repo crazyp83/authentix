@@ -1,0 +1,141 @@
+{
+  "url": "https://api.github.com/repos/joncampbell123/dosbox-x/releases/465215184",
+  "html_url": "https://github.com/joncampbell123/dosbox-x/releases/tag/dosbox-x-v2026.12.01",
+  "id": 465215184,
+  "tag_name": "dosbox-x-v2026.12.01",
+  "name": "DOSBox-X 2026.12.01 2026-12-01 10:20",
+  "draft": false,
+  "prerelease": false,
+  "created_at": "2026-12-01T16:41:20Z",
+  "published_at": "2026-12-01T18:23:51Z",
+  "tarball_url": "https://api.github.com/repos/joncampbell123/dosbox-x/tarball/dosbox-x-v2026.12.01",
+  "zipball_url": "https://api.github.com/repos/joncampbell123/dosbox-x/zipball/dosbox-x-v2026.12.01",
+  "assets": [
+    {
+      "id": 819560702,
+      "name": "dosbox-x-hx-dos-2026.12.01.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 10236980,
+      "digest": "sha256:088cb961bc2710fdf69d4a0d6392d437d056fdc0684f9dc5c8b01634d221c092",
+      "browser_download_url": "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-hx-dos-2026.12.01.zip"
+    },
+    {
+      "id": 819065946,
+      "name": "dosbox-x-macosx-arm64-2026.12.01.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 94487400,
+      "digest": "sha256:e385123cfcba32b843a24c54012a961d6a1b98e9d42144c204f51bc956b9977b",
+      "browser_download_url": "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-macosx-arm64-2026.12.01.zip"
+    },
+    {
+      "id": 819119041,
+      "name": "dosbox-x-macosx-x86_64-2026.12.01.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 102506199,
+      "digest": "sha256:77f83fb139675022ea5956c59aeacd2d7ba12c13030172436a74657afa7c5036",
+      "browser_download_url": "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-macosx-x86_64-2026.12.01.zip"
+    },
+    {
+      "id": 819654566,
+      "name": "dosbox-x-mingw32-2026.12.01-portable.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 47738455,
+      "digest": "sha256:4b9ac5fb74d1798d81d93b2c61eca561b72e094b069eda3df2bce25f6dc430e8",
+      "browser_download_url": "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-mingw32-2026.12.01-portable.zip"
+    },
+    {
+      "id": 819575873,
+      "name": "dosbox-x-mingw32_lowend-2026.12.01-portable.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 43468915,
+      "digest": "sha256:8b65418e168de906ae3634c6c274c921280ca95e08292722d34cacf74f008b3a",
+      "browser_download_url": "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-mingw32_lowend-2026.12.01-portable.zip"
+    },
+    {
+      "id": 818985151,
+      "name": "dosbox-x-mingw32_lowend9x-2026.12.01-portable.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 21597860,
+      "digest": "sha256:f0c69a7d92ca9f7809b57408daf79fc273989d40112682394be184d8862f4ed9",
+      "browser_download_url": "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-mingw32_lowend9x-2026.12.01-portable.zip"
+    },
+    {
+      "id": 819964858,
+      "name": "dosbox-x-mingw64-2026.12.01-portable.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 46646768,
+      "digest": "sha256:a4d49ae9807bd09e0672a1687c4291486f778a8f2330d25486e921dbbd79d87f",
+      "browser_download_url": "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-mingw64-2026.12.01-portable.zip"
+    },
+    {
+      "id": 819229890,
+      "name": "dosbox-x-vsbuild-arm32-2026.12.01-portable.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 40371204,
+      "digest": "sha256:557d48408b7d440352e4fa61819263a22c50cb1c90393aae2ee8f83d68cf5048",
+      "browser_download_url": "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-vsbuild-arm32-2026.12.01-portable.zip"
+    },
+    {
+      "id": 819804570,
+      "name": "dosbox-x-vsbuild-arm64-2026.12.01-portable.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 40863087,
+      "digest": "sha256:8ed5f7eb6be8eeb6a1d38e1d77263e5374cc07f0ba674d2ccd45e9ff8ab0658d",
+      "browser_download_url": "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-vsbuild-arm64-2026.12.01-portable.zip"
+    },
+    {
+      "id": 819162041,
+      "name": "dosbox-x-vsbuild-win32-2026.12.01-portable.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 41988041,
+      "digest": "sha256:d30ab06d3bf1d60b07d8eb2f9624d80019725cdae2764185af6b5ebd210bcdc0",
+      "browser_download_url": "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-vsbuild-win32-2026.12.01-portable.zip"
+    },
+    {
+      "id": 820036194,
+      "name": "dosbox-x-vsbuild-win64-2026.12.01-portable.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 44397453,
+      "digest": "sha256:631ec7d088e60695bedf567b02d586fc0d8217b6b144588a3992064200141ab6",
+      "browser_download_url": "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-vsbuild-win64-2026.12.01-portable.zip"
+    },
+    {
+      "id": 820074862,
+      "name": "dosbox-x-windows-2026.12.01-setup.exe",
+      "content_type": "application/x-msdos-program",
+      "state": "uploaded",
+      "size": 102292567,
+      "digest": "sha256:46f6062caddbe1a0dd612288ad7cfd394862d85582f926c44eee57dc6b8a3c37",
+      "browser_download_url": "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-windows-2026.12.01-setup.exe"
+    },
+    {
+      "id": 819454964,
+      "name": "dosbox-x-winXP-2026.12.01-portable.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 51662244,
+      "digest": "sha256:b8d87e821639da065dcb171cec2a221683070116043e11d2c020273d3034cb7c",
+      "browser_download_url": "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-winXP-2026.12.01-portable.zip"
+    },
+    {
+      "id": 819956664,
+      "name": "dosbox-x-winXP-2026.12.01-setup.exe",
+      "content_type": "application/x-msdos-program",
+      "state": "uploaded",
+      "size": 53586115,
+      "digest": "sha256:b872a59557766df111ff445b671dd00290d775b026c375613836a997e13279ff",
+      "browser_download_url": "https://github.com/joncampbell123/dosbox-x/releases/download/dosbox-x-v2026.12.01/dosbox-x-winXP-2026.12.01-setup.exe"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "url": "https://api.github.com/repos/86Box/roms/releases/332027158",
+  "html_url": "https://github.com/86Box/roms/releases/tag/v6.0",
+  "id": 332027158,
+  "tag_name": "v6.0",
+  "name": "86Box 6.0 ROM set",
+  "draft": false,
+  "prerelease": false,
+  "created_at": "2026-05-23T21:05:29Z",
+  "published_at": "2026-05-30T23:28:11Z",
+  "tarball_url": "https://api.github.com/repos/86Box/roms/tarball/v6.0",
+  "zipball_url": "https://api.github.com/repos/86Box/roms/zipball/v6.0",
+  "assets": []
+}

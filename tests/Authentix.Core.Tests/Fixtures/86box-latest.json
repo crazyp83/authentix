@@ -1,0 +1,60 @@
+{
+  "url": "https://api.github.com/repos/86Box/86Box/releases/332021367",
+  "html_url": "https://github.com/86Box/86Box/releases/tag/v6.0",
+  "id": 332021367,
+  "tag_name": "v6.0",
+  "name": "86Box 6.0",
+  "draft": false,
+  "prerelease": false,
+  "created_at": "2026-05-30T16:43:41Z",
+  "published_at": "2026-05-31T03:57:26Z",
+  "tarball_url": "https://api.github.com/repos/86Box/86Box/tarball/v6.0",
+  "zipball_url": "https://api.github.com/repos/86Box/86Box/zipball/v6.0",
+  "assets": [
+    {
+      "id": 434095664,
+      "name": "86Box-Linux-x86_64-b9001.AppImage",
+      "content_type": "application/octet-stream",
+      "state": "uploaded",
+      "size": 93985272,
+      "digest": "sha256:535d3c329f8c32b601103970c86d80aa80298f345452c3524ea2f433624727a4",
+      "browser_download_url": "https://github.com/86Box/86Box/releases/download/v6.0/86Box-Linux-x86_64-b9001.AppImage"
+    },
+    {
+      "id": 434094854,
+      "name": "86Box-macOS-x86_64+arm64-b9001.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 124110592,
+      "digest": "sha256:fc66fc97225012af20145ae04193911bbf689fc75f89590774a904483140a5a9",
+      "browser_download_url": "https://github.com/86Box/86Box/releases/download/v6.0/86Box-macOS-x86_64%2Barm64-b9001.zip"
+    },
+    {
+      "id": 434095137,
+      "name": "86Box-NDR-Linux-arm64-b9001.AppImage",
+      "content_type": "application/octet-stream",
+      "state": "uploaded",
+      "size": 89393672,
+      "digest": "sha256:da1f0c733d7a35059f153398d9978574d38e80019256b336dda9aaca9453a143",
+      "browser_download_url": "https://github.com/86Box/86Box/releases/download/v6.0/86Box-NDR-Linux-arm64-b9001.AppImage"
+    },
+    {
+      "id": 434172561,
+      "name": "86Box-NDR-Windows-ARM64-b9001.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 41664468,
+      "digest": "sha256:4e97cc6a0b4b424f1bd75ea7dd442ead686890aa5a31ff1cc86be2102c39c5ad",
+      "browser_download_url": "https://github.com/86Box/86Box/releases/download/v6.0/86Box-NDR-Windows-ARM64-b9001.zip"
+    },
+    {
+      "id": 434172367,
+      "name": "86Box-Windows-64-b9001.zip",
+      "content_type": "application/zip",
+      "state": "uploaded",
+      "size": 60046519,
+      "digest": "sha256:b86722ed547089f095e8875805411f83c76aafd7d318f67286a5a69aecdd7644",
+      "browser_download_url": "https://github.com/86Box/86Box/releases/download/v6.0/86Box-Windows-64-b9001.zip"
+    }
+  ]
+}

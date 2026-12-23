@@ -26,7 +26,7 @@ tools/installed.json                        installed emulator manifest
 tools/<backend>/<rid>/<version>/            one emulator install; architectures never mix
 roms/user/<category>/...                    guided imports (searched first)
 roms/user/unsorted/                         files that could not be identified
-roms/86box/<tag>/...                        official 86Box/roms snapshots, plus a hash manifest
+roms/86box/<version>/...                    official 86Box/roms snapshots, plus a hash manifest
 roms/updates/xtide/r<revision>/             staged XTIDE downloads (never active automatically)
 ```
 
@@ -184,7 +184,8 @@ file type. It prefers an installed one, in this order:
 
 LaunchBox tracks a game for as long as the started process lives. Exported commands use
 `launch <game-id> --wait`, so the CLI stays alive until the emulator closes and returns its exit code.
-Without `--wait` the CLI returns as soon as the emulator has started. The CLI is a console program, so Windows
+Without `--wait` the CLI returns as soon as the emulator has started; on Linux the emulator gets its own
+session, so it outlives the terminal. The CLI is a console program, so Windows
 may show a console window behind the emulator.
 
 ## 6. CI

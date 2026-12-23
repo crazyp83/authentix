@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "source": "Hashes computed from the official 86Box/roms v6.0 source archive. No ROM data is embedded.",
+  "profiles": [
+    {
+      "id": "86box-official",
+      "name": "Official 86Box ROM set",
+      "kind": "officialSet",
+      "description": "The complete 86Box/roms release matching the installed 86Box version.",
+      "files": []
+    },
+    {
+      "id": "xtide",
+      "name": "XTIDE Universal BIOS (GPLv2)",
+      "kind": "xtide",
+      "description": "Free IDE option ROMs. Recognised by embedded revision, because XTIDECFG legitimately changes the checksum.",
+      "baselineRevision": 631,
+      "files": [
+        {
+          "path": "hdd/xtide/ide_xt.bin",
+          "size": 8192,
+          "sha256": "fd8be2d46b0d46913dd96c37d8872287cbe0a3982592161f4958bc8eb0c62922",
+          "crc32": "405bfa3f"
+        },
+        {
+          "path": "hdd/xtide/ide_xtp.bin",
+          "size": 8192,
+          "sha256": "e6983942e0979de772dbfefdf5b0160baaa39e823708becff1919083e1ac240c",
+          "crc32": "2cf4ab52"
+        },
+        {
+          "path": "hdd/xtide/ide_at.bin",
+          "size": 8192,
+          "sha256": "a8d2b0fd8ac2ca859f31cc4cebbb7013041d11e85b89f5539869fa1c005337ef",
+          "crc32": "36785e20"
+        },
+        {
+          "path": "hdd/xtide/ide_386.bin",
+          "size": 8192,
+          "sha256": "5db9bc14099129d0d88d32cddc7ce28da44218973bc0a0778dc62900118e57c3",
+          "crc32": "ad98b2d1"
+        }
+      ]
+    },
+    {
+      "id": "msdos-486-pci",
+      "name": "MS-DOS 486 PCI PC",
+      "kind": "checksum",
+      "description": "86Box machine \"win486pci\" with S3 Trio64 video.",
+      "files": [
+        {
+          "path": "machines/win486pci/v1hj3.BIN",
+          "size": 131072,
+          "sha256": "89d71e5ce41045388c8b6dbaf8aacfdf6ce352fff1bbc5a0881070e19f72beb0",
+          "crc32": "8c5f1523"
+        },
+        {
+          "path": "video/s3/86c764x1.bin",
+          "size": 32768,
+          "sha256": "8f50988a39ad3673f5fef9db906f42dc6f90bc8fa8c004a267ffa7fb12203ecd",
+          "crc32": "bbdc5d5b"
+        }
+      ]
+    },
+    {
+      "id": "win98-pentium",
+      "name": "Windows 98 Pentium PC",
+      "kind": "checksum",
+      "description": "86Box machine \"p55t2p4\" (ASUS P/I-P55T2P4) with S3 Trio64 video.",
+      "files": [
+        {
+          "path": "machines/p55t2p4/0207_j2.bin",
+          "size": 131072,
+          "sha256": "3cdabde2f4abbed74887ec714c2c87d565dc76a0fc8ee7b681c9bd82add20ecd",
+          "crc32": "4ea28971"
+        },
+        {
+          "path": "video/s3/86c764x1.bin",
+          "size": 32768,
+          "sha256": "8f50988a39ad3673f5fef9db906f42dc6f90bc8fa8c004a267ffa7fb12203ecd",
+          "crc32": "bbdc5d5b"
+        }
+      ]
+    },
+    {
+      "id": "win98-pentium3",
+      "name": "Windows 98 Pentium II/III PC",
+      "kind": "checksum",
+      "description": "86Box machine \"p3bf\" (ASUS P3B-F) with S3 Trio64 video.",
+      "files": [
+        {
+          "path": "machines/p3bf/1008f.004",
+          "size": 262144,
+          "sha256": "423abf7157c8a04f0922c0a1b44fee87575e21bfa201111aeb5ace94db1e923c",
+          "crc32": "5d4714d6"
+        },
+        {
+          "path": "video/s3/86c764x1.bin",
+          "size": 32768,
+          "sha256": "8f50988a39ad3673f5fef9db906f42dc6f90bc8fa8c004a267ffa7fb12203ecd",
+          "crc32": "bbdc5d5b"
+        }
+      ]
+    }
+  ]
+}
