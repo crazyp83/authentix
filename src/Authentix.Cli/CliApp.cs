@@ -31,6 +31,11 @@ public sealed class CliApp(TextWriter output, TextWriter error, Func<string?, Au
                 EnableDefaultExceptionHandler = false,
             });
         }
+        catch (BackendNotInstalledException e)
+        {
+            error.WriteLine($"error: {e.Message} Run: authentix backends install {e.BackendId}");
+            return 1;
+        }
         catch (Exception e) when (e is AuthentixException or IOException or UnauthorizedAccessException)
         {
             error.WriteLine($"error: {e.Message}");

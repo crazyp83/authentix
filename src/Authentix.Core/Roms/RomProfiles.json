@@ -13,7 +13,7 @@
       "id": "xtide",
       "name": "XTIDE Universal BIOS (GPLv2)",
       "kind": "xtide",
-      "description": "Free IDE option ROMs. Recognised by embedded revision, because XTIDECFG legitimately changes the checksum.",
+      "description": "Free IDE option ROMs. Recognized by embedded revision, because XTIDECFG legitimately changes the checksum.",
       "baselineRevision": 631,
       "files": [
         {

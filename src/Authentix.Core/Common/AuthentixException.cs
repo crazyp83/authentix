@@ -7,3 +7,10 @@ public class AuthentixException : Exception
 
     public AuthentixException(string message, Exception inner) : base(message, inner) { }
 }
+
+/// <summary>Typed so that each app can point to its own way of installing the emulator.</summary>
+public sealed class BackendNotInstalledException(string backendId, string backendName)
+    : AuthentixException($"{backendName} is not installed.")
+{
+    public string BackendId { get; } = backendId;
+}

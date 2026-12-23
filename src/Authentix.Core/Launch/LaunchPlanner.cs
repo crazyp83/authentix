@@ -49,9 +49,14 @@ public sealed class LaunchPlanner(HostPlatform host, EmulatorManager emulators, 
             }
         }
 
+        if (game.Platform == GamePlatform.MsDos && DosFileName.GetProblem(game.ExecutablePath) is { } problem)
+        {
+            throw new AuthentixException(problem);
+        }
+
         var backend = ResolveBackend(game);
         var installed = emulators.GetInstalled(backend.Id)
-            ?? throw new AuthentixException($"{backend.Name} is not installed. Run: authentix backends install {backend.Id}");
+            ?? throw new BackendNotInstalledException(backend.Id, backend.Name);
 
         var warnings = new List<string>();
         if (game.RomProfile is not null && roms.Evaluate(game.RomProfile) is { Status: not RomStatus.Valid } report)

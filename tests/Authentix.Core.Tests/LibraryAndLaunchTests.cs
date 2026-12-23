@@ -142,10 +142,28 @@ public sealed class LibraryAndLaunchTests : IDisposable
     }
 
     [Fact]
-    public void Says_how_to_install_a_missing_backend() => Assert.Contains(
-        "backends install dosbox-staging",
-        Assert.Throws<AuthentixException>(
-            () => Services.Planner.Plan(Game(GamePlatform.MsDos, _context.Write("game.exe")))).Message);
+    public void Names_the_backend_that_is_not_installed() => Assert.Equal(
+        "dosbox-staging",
+        Assert.Throws<BackendNotInstalledException>(
+            () => Services.Planner.Plan(Game(GamePlatform.MsDos, _context.Write("game.exe")))).BackendId);
+
+    [Theory]
+    [InlineData("KEEN4E.EXE", true)]
+    [InlineData("my games/a+b.com", true)]
+    [InlineData("boot disk image.img", true)]
+    [InlineData("my game.exe", false)]
+    [InlineData("averylongname.com", false)]
+    [InlineData("a,b.com", false)]
+    [InlineData("été.bat", false)]
+    public void Rejects_program_names_that_dos_cannot_run(string name, bool accepted)
+    {
+        var path = _context.Write(name);
+        var add = Record.Exception(() => Services.Games.Add(new NewGame("A", GamePlatform.MsDos, ExecutablePath: path)));
+        var plan = Assert.ThrowsAny<AuthentixException>(() => Services.Planner.Plan(Game(GamePlatform.MsDos, path)));
+
+        Assert.Equal(accepted, add is null);
+        Assert.Equal(accepted, plan is BackendNotInstalledException);
+    }
 
     [Theory]
     [InlineData(true)]

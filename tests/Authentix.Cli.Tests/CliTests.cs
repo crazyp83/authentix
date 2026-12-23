@@ -13,7 +13,8 @@ public sealed class CliTests : IDisposable
     public CliTests()
     {
         Directory.CreateDirectory(_root);
-        _game = Path.Combine(_root, "my game.exe");
+        _game = Path.Combine(_root, "my games", "keen.exe");
+        Directory.CreateDirectory(Path.GetDirectoryName(_game)!);
         File.WriteAllText(_game, "MZ");
     }
 

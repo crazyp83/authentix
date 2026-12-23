@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text;
 using Authentix.Core.Backends;
 using Authentix.Core.Common;
+using Authentix.Core.Launch;
 using Authentix.Core.Roms;
 
 namespace Authentix.Core.Library;
@@ -39,6 +40,11 @@ public sealed class GameLibrary(AppPaths paths, RomLibrary roms)
         if (executable is null && config is null)
         {
             throw new AuthentixException("Choose a game file or folder, a config file, or both.");
+        }
+
+        if (game.Platform == GamePlatform.MsDos && DosFileName.GetProblem(executable) is { } problem)
+        {
+            throw new AuthentixException(problem);
         }
 
         var backend = NullIfBlank(game.Backend)?.ToLowerInvariant() ?? BackendCatalog.Auto;
