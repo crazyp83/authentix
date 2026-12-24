@@ -77,6 +77,8 @@ user's request. PCem is out of scope.
 
 Geardox documents Windows up to 95, so it is never offered for a Windows 98 game.
 
+DOS95 was evaluated and is not a Phase 1 backend. See [EVALUATED-BACKENDS.md](EVALUATED-BACKENDS.md).
+
 ### Asset names (verified)
 
 | Repository | Tag | win-x64 | win-arm64 | linux-x64 | linux-arm64 |
