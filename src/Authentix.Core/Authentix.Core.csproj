@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="SharpCompress" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Roms/RomProfiles.json" LogicalName="RomProfiles.json" />
+  </ItemGroup>
+</Project>

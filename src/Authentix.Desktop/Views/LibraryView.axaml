@@ -1,0 +1,115 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Authentix.Desktop.ViewModels"
+             xmlns:v="using:Authentix.Desktop.Views"
+             x:Class="Authentix.Desktop.Views.LibraryView"
+             x:DataType="vm:LibraryViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="12" Margin="0,0,24,24">
+      <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding !IsEmpty}">
+        <Button Content="Add game" Classes="accent" Command="{Binding BeginAddCommand}" IsVisible="{Binding !IsAdding}" />
+        <Button Content="Export all for LaunchBox" Command="{Binding ExportLaunchBoxCommand}"
+                IsVisible="{Binding HasGames}" IsEnabled="{Binding Activity.IsIdle}" />
+      </StackPanel>
+
+      <Border Classes="card" Padding="32,48" IsVisible="{Binding IsEmpty}">
+        <StackPanel Spacing="12" HorizontalAlignment="Center">
+          <TextBlock Classes="title" Text="No games yet" HorizontalAlignment="Center" />
+          <TextBlock Classes="muted" Text="Add a DOS program, a DOSBox .conf file or an 86Box machine." HorizontalAlignment="Center" />
+          <Button Content="Add game" Classes="accent" Command="{Binding BeginAddCommand}" HorizontalAlignment="Center" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" IsVisible="{Binding IsAdding}">
+        <StackPanel Spacing="14">
+          <TextBlock Classes="heading" Text="Add game" />
+          <StackPanel>
+            <TextBlock Classes="label" Text="Title" />
+            <TextBox Text="{Binding Title}" AutomationProperties.Name="Title" />
+          </StackPanel>
+          <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+            <StackPanel>
+              <TextBlock Classes="label" Text="Platform" />
+              <ComboBox ItemsSource="{Binding Platforms}" SelectedItem="{Binding Platform}" HorizontalAlignment="Stretch"
+                        AutomationProperties.Name="Platform" />
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+              <TextBlock Classes="label" Text="Backend" />
+              <ComboBox ItemsSource="{Binding Backends}" SelectedItem="{Binding Backend}" HorizontalAlignment="Stretch"
+                        AutomationProperties.Name="Backend" />
+            </StackPanel>
+            <StackPanel Grid.Column="2">
+              <TextBlock Classes="label" Text="Required ROM profile" />
+              <ComboBox ItemsSource="{Binding RomProfiles}" SelectedItem="{Binding RomProfile}" HorizontalAlignment="Stretch"
+                        AutomationProperties.Name="Required ROM profile" />
+            </StackPanel>
+          </Grid>
+          <StackPanel>
+            <TextBlock Classes="label" Text="Game program, disk image or folder" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+              <TextBox Text="{Binding ExecutablePath}" AutomationProperties.Name="Game path" />
+              <Button Grid.Column="1" Content="Browse" Command="{Binding BrowseExecutableCommand}" />
+            </Grid>
+          </StackPanel>
+          <StackPanel>
+            <TextBlock Classes="label" Text="Config: 86Box .cfg or DOSBox .conf. Required for 86Box and Windows 98." />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+              <TextBox Text="{Binding ConfigPath}" AutomationProperties.Name="Config path" />
+              <Button Grid.Column="1" Content="Browse" Command="{Binding BrowseConfigCommand}" />
+            </Grid>
+          </StackPanel>
+          <CheckBox Content="Start in full screen" IsChecked="{Binding Fullscreen}" />
+          <TextBlock Text="{Binding FormError}" Foreground="{DynamicResource BadBrush}" TextWrapping="Wrap"
+                     IsVisible="{Binding FormError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Save game" Classes="accent" Command="{Binding SaveCommand}" IsDefault="True" />
+            <Button Content="Cancel" Command="{Binding CancelAddCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <ItemsControl ItemsSource="{Binding Games}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <StackPanel Spacing="8" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate DataType="vm:GameItem">
+            <Border Classes="card">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="heading" Text="{Binding Game.Title}" TextTrimming="CharacterEllipsis" />
+                  <WrapPanel ItemSpacing="8" LineSpacing="8">
+                    <Border Classes="badge">
+                      <TextBlock Text="{Binding PlatformName}" />
+                    </Border>
+                    <v:BadgeView DataContext="{Binding Backend}" />
+                    <v:BadgeView DataContext="{Binding Roms}" IsVisible="{Binding Converter={x:Static ObjectConverters.IsNotNull}}" />
+                  </WrapPanel>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                  <Button Content="Launch" Classes="accent" Command="{Binding Owner.LaunchCommand}"
+                          CommandParameter="{Binding}" IsEnabled="{Binding Owner.Activity.IsIdle}" />
+                  <Button Content="Copy LaunchBox command" Command="{Binding Owner.CopyLaunchBoxCommand}"
+                          CommandParameter="{Binding}" ToolTip.Tip="{Binding LaunchBoxCommand}" />
+                  <Button Content="Remove">
+                    <Button.Flyout>
+                      <Flyout>
+                        <StackPanel Spacing="12" MaxWidth="280">
+                          <TextBlock TextWrapping="Wrap" Text="Remove this game from the library? Its files are kept." />
+                          <Button Content="Remove game" Command="{Binding Owner.RemoveCommand}"
+                                  CommandParameter="{Binding}" IsEnabled="{Binding Owner.Activity.IsIdle}" />
+                        </StackPanel>
+                      </Flyout>
+                    </Button.Flyout>
+                  </Button>
+                </StackPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

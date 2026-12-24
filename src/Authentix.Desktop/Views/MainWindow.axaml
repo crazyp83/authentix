@@ -1,0 +1,35 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Authentix.Desktop.ViewModels"
+        xmlns:v="using:Authentix.Desktop.Views"
+        x:Class="Authentix.Desktop.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Authentix" Width="1080" Height="720" MinWidth="680" MinHeight="480">
+  <DockPanel>
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource SurfaceBrush}"
+            BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="24,10"
+            DataContext="{Binding Activity}">
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16" MinHeight="32">
+        <TextBlock Text="{Binding Message}" VerticalAlignment="Center" TextWrapping="Wrap" MaxLines="3"
+                   IsVisible="{Binding !IsError}" />
+        <TextBlock Text="{Binding Message}" VerticalAlignment="Center" TextWrapping="Wrap" MaxLines="3"
+                   Foreground="{DynamicResource BadBrush}" IsVisible="{Binding IsError}" />
+        <ProgressBar Grid.Column="1" Width="200" Maximum="1" VerticalAlignment="Center" IsVisible="{Binding IsBusy}"
+                     Value="{Binding Fraction, TargetNullValue=0}" IsIndeterminate="{Binding IsIndeterminate}" />
+        <Button Grid.Column="2" Content="Cancel" Command="{Binding CancelCommand}" IsVisible="{Binding IsBusy}" />
+      </Grid>
+    </Border>
+
+    <TabControl Padding="0,16,0,0" Margin="24,16,0,0">
+      <TabItem Header="Library">
+        <v:LibraryView DataContext="{Binding Library}" />
+      </TabItem>
+      <TabItem Header="Backends">
+        <v:BackendsView DataContext="{Binding Backends}" />
+      </TabItem>
+      <TabItem Header="ROM Manager">
+        <v:RomsView DataContext="{Binding Roms}" />
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</Window>

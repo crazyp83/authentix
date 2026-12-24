@@ -1,0 +1,107 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Authentix.Desktop.App"
+             RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#182428" />
+    <SolidColorBrush x:Key="LineBrush" Color="#2A3D43" />
+    <SolidColorBrush x:Key="TextBrush" Color="#E6EFEF" />
+    <SolidColorBrush x:Key="MutedBrush" Color="#9DB1B4" />
+    <SolidColorBrush x:Key="AccentBrush" Color="#2BB3A8" />
+    <SolidColorBrush x:Key="GoodBrush" Color="#6CCB80" />
+    <SolidColorBrush x:Key="WarnBrush" Color="#E8B04A" />
+    <SolidColorBrush x:Key="BadBrush" Color="#F0857A" />
+    <StaticResource x:Key="ExpanderHeaderBackground" ResourceKey="SurfaceBrush" />
+    <StaticResource x:Key="ExpanderHeaderBackgroundPointerOver" ResourceKey="LineBrush" />
+    <StaticResource x:Key="ExpanderHeaderBackgroundPressed" ResourceKey="LineBrush" />
+    <StaticResource x:Key="ExpanderHeaderBorderBrush" ResourceKey="LineBrush" />
+    <StaticResource x:Key="ExpanderHeaderBorderBrushPointerOver" ResourceKey="LineBrush" />
+    <StaticResource x:Key="ExpanderHeaderBorderBrushPressed" ResourceKey="LineBrush" />
+    <StaticResource x:Key="ExpanderContentBackground" ResourceKey="SurfaceBrush" />
+    <StaticResource x:Key="ExpanderContentBorderBrush" ResourceKey="LineBrush" />
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Dark" Accent="#1F8F86" RegionColor="#10191C" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+
+    <Style Selector="TextBlock.title">
+      <Setter Property="FontSize" Value="22" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.heading">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.label">
+      <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
+
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="16" />
+    </Style>
+
+    <Style Selector="Border.badge">
+      <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Padding" Value="8,3" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+    <Style Selector="Border.badge > TextBlock">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <Style Selector="Border.badge.good">
+      <Setter Property="BorderBrush" Value="{DynamicResource GoodBrush}" />
+    </Style>
+    <Style Selector="Border.badge.good > TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource GoodBrush}" />
+    </Style>
+    <Style Selector="Border.badge.warn">
+      <Setter Property="BorderBrush" Value="{DynamicResource WarnBrush}" />
+    </Style>
+    <Style Selector="Border.badge.warn > TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource WarnBrush}" />
+    </Style>
+    <Style Selector="Border.badge.bad">
+      <Setter Property="BorderBrush" Value="{DynamicResource BadBrush}" />
+    </Style>
+    <Style Selector="Border.badge.bad > TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource BadBrush}" />
+    </Style>
+
+    <Style Selector="TabItem">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="Padding" Value="4,0" />
+      <Setter Property="Margin" Value="0,0,20,0" />
+    </Style>
+
+    <Style Selector="Border.dropzone">
+      <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}" />
+      <Setter Property="BorderThickness" Value="2" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="24" />
+    </Style>
+    <Style Selector="Border.dropzone.over">
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
+    </Style>
+  </Application.Styles>
+</Application>

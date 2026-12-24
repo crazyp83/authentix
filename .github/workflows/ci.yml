@@ -1,0 +1,126 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+  # Fails when a lock file is out of date instead of silently resolving other versions.
+  RestoreLockedMode: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - uses: actions/cache@v6
+        with:
+          path: ${{ env.NUGET_PACKAGES }}
+          key: nuget-build-${{ runner.os }}-${{ hashFiles('**/packages.lock.json', '**/*.csproj', 'Directory.*.props', 'global.json') }}
+          restore-keys: nuget-build-${{ runner.os }}-
+      - run: dotnet restore
+      - run: dotnet build --no-restore --configuration Release
+      # The assemblies are portable, so every test runner uses this one build.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: test-binaries
+          path: tests/*/bin/Release/net9.0/
+          if-no-files-found: error
+          retention-days: 14
+
+  # Can be rerun on its own: it only downloads the binaries from the build job.
+  test:
+    needs: build
+    name: test (${{ matrix.rid }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { rid: win-x64, os: windows-latest }
+          - { rid: win-arm64, os: windows-11-arm }
+          - { rid: linux-x64, os: ubuntu-latest }
+          - { rid: linux-arm64, os: ubuntu-24.04-arm }
+    steps:
+      # Only global.json is needed, to select the SDK.
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: global.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - uses: actions/download-artifact@v8
+        with:
+          name: test-binaries
+          path: binaries
+      - name: Test Core
+        run: dotnet test binaries/Authentix.Core.Tests/bin/Release/net9.0/Authentix.Core.Tests.dll --logger "trx;LogFileName=core.trx" --results-directory results
+      - name: Test CLI
+        if: ${{ !cancelled() }}
+        run: dotnet test binaries/Authentix.Cli.Tests/bin/Release/net9.0/Authentix.Cli.Tests.dll --logger "trx;LogFileName=cli.trx" --results-directory results
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: test-results-${{ matrix.rid }}
+          path: results
+          overwrite: true
+          retention-days: 14
+
+  publish-smoke:
+    name: publish (${{ matrix.rid }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { rid: win-x64, os: windows-latest, ext: .exe }
+          - { rid: win-arm64, os: windows-11-arm, ext: .exe }
+          - { rid: linux-x64, os: ubuntu-latest, ext: "" }
+          - { rid: linux-arm64, os: ubuntu-24.04-arm, ext: "" }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - uses: actions/cache@v6
+        with:
+          path: ${{ env.NUGET_PACKAGES }}
+          key: nuget-publish-${{ matrix.rid }}-${{ hashFiles('**/packages.lock.json', '**/*.csproj', 'Directory.*.props', 'global.json') }}
+          restore-keys: nuget-publish-${{ matrix.rid }}-
+      # Both apps share a folder because the desktop app exports LaunchBox commands for the CLI beside it.
+      - run: dotnet publish src/Authentix.Cli --configuration Release --runtime ${{ matrix.rid }} --self-contained --output publish
+      - run: dotnet publish src/Authentix.Desktop --configuration Release --runtime ${{ matrix.rid }} --self-contained --output publish
+      - name: Run the published CLI
+        run: |
+          test -s "publish/Authentix.Desktop${{ matrix.ext }}"
+          "publish/authentix${{ matrix.ext }}" --version
+          "publish/authentix${{ matrix.ext }}" backends list --data-dir "$RUNNER_TEMP/authentix" | tee backends.txt
+          grep -q "${{ matrix.rid }}" backends.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: authentix-${{ matrix.rid }}
+          path: publish
+          overwrite: true
+          retention-days: 7
